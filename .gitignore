@@ -28,6 +28,8 @@ render.experimental.xml
 *.jks
 *.keystore
 
+# secret server - dont upload
+config.php
 # Google Services (e.g. APIs or Firebase)
 google-services.json
 
