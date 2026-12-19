@@ -1,4 +1,4 @@
-# 🐾 PawPin
+# 🐾 PawsPin
 
 A community map for stray cats and dogs. Report animals that need help,
 feeding spots and pets up for adoption, so rescuers, feeders and adopters
