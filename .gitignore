@@ -1,7 +1,11 @@
 # Rahsia server - jangan upload
 config.php
 
-# Tetapan IDE di akar repo
+# Setting IDE di akar repo
 .idea/
+
 *.iml
+
 .vscode/
+
+.gradle/
