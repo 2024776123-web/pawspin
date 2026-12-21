@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="paw_yellow">#FFC107</color>
+    <color name="paw_brown">#795548</color>
+    <color name="paw_brown_dark">#4E342E</color>
+    <color name="paw_white">#FFFFFF</color>
 </resources>
