@@ -3,6 +3,9 @@ config.php
 
 # Setting IDE di akar repo
 .idea/
+
 *.iml
+
 .vscode/
+
 .gradle/
