@@ -21,7 +21,7 @@ android {
     defaultConfig {
         applicationId = "com.edu.uitm.pawspin"
         minSdk = 24
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
