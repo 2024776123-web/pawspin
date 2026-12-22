@@ -12,6 +12,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import android.content.Intent;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
@@ -47,6 +48,9 @@ public class MainActivity extends AppCompatActivity
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+        findViewById(R.id.btnReport).setOnClickListener(v ->
+        startActivity(new Intent(this, ReportFormActivity.class)));
 
         ViewCompat.setOnApplyWindowInsetsListener(
                 findViewById(R.id.main), (v, insets) -> {
