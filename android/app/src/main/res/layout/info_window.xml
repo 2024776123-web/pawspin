@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="280dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#FFF8E1"
+    android:padding="16dp">
+
+    <!-- Report category -->
+    <TextView
+        android:id="@+id/tvCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Feeding Spot"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#5D4037" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="12dp"
+        android:background="#FFC107" />
+
+    <!-- Description label -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Description"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="#795548" />
+
+    <!-- Report description -->
+    <TextView
+        android:id="@+id/tvDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Animal report description"
+        android:textSize="14sp"
+        android:textColor="#333333" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        android:background="#E0D5B5" />
+
+    <!-- Reporter name -->
+    <TextView
+        android:id="@+id/tvReporter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Reported by: Username"
+        android:textSize="13sp"
+        android:textColor="#5D4037" />
+
+    <!-- Report date -->
+    <TextView
+        android:id="@+id/tvDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Date: 2026-12-21"
+        android:textSize="12sp"
+        android:textColor="#795548" />
+
+</LinearLayout>

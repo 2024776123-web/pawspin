@@ -21,6 +21,17 @@ import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.android.gms.maps.model.MarkerOptions;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 
 public class MainActivity extends AppCompatActivity
         implements OnMapReadyCallback {
@@ -70,6 +81,7 @@ public class MainActivity extends AppCompatActivity
     public void onMapReady(@NonNull GoogleMap googleMap) {
 
         mMap = googleMap;
+        mMap.setInfoWindowAdapter(new ReportInfoWindowAdapter(this));
 
         // Enable map controls
         mMap.getUiSettings().setZoomControlsEnabled(true);
@@ -83,6 +95,9 @@ public class MainActivity extends AppCompatActivity
 
         // Check location permission
         enableUserLocation();
+
+        // Load animal reports from server
+        loadReports();
     }
 
     private void enableUserLocation() {
@@ -153,6 +168,164 @@ public class MainActivity extends AppCompatActivity
                             "Unable to get current location",
                             Toast.LENGTH_SHORT).show();
                 });
+    }
+
+    // Download reports from PHP API
+    private void loadReports() {
+
+        new Thread(() -> {
+
+            HttpURLConnection connection = null;
+
+            try {
+
+                URL url = new URL(ApiConfig.GET_REPORTS);
+
+                connection =
+                        (HttpURLConnection) url.openConnection();
+
+                connection.setRequestMethod("GET");
+                connection.setConnectTimeout(15000);
+                connection.setReadTimeout(15000);
+                connection.setRequestProperty(
+                        "Accept", "application/json");
+
+                int responseCode = connection.getResponseCode();
+
+                if (responseCode != HttpURLConnection.HTTP_OK) {
+                    throw new Exception(
+                            "Server response: " + responseCode);
+                }
+
+                StringBuilder response = new StringBuilder();
+
+                try (BufferedReader reader = new BufferedReader(
+                        new InputStreamReader(
+                                connection.getInputStream(),
+                                StandardCharsets.UTF_8))) {
+
+                    String line;
+
+                    while ((line = reader.readLine()) != null) {
+                        response.append(line);
+                    }
+                }
+
+                JSONArray reports =
+                        new JSONArray(response.toString());
+
+                runOnUiThread(() -> {
+
+                    if (!isFinishing() && !isDestroyed()) {
+                        displayMarkers(reports);
+                    }
+                });
+
+            } catch (Exception e) {
+
+                android.util.Log.e(
+                        "PawspinAPI",
+                        "Unable to load reports", e);
+
+                runOnUiThread(() -> {
+
+                    if (!isFinishing() && !isDestroyed()) {
+
+                        Toast.makeText(
+                                MainActivity.this,
+                                "Unable to load animal reports",
+                                Toast.LENGTH_LONG).show();
+                    }
+                });
+
+            } finally {
+
+                if (connection != null) {
+                    connection.disconnect();
+                }
+            }
+
+        }).start();
+    }
+
+    // Display animal report markers
+    private void displayMarkers(JSONArray reports) {
+
+        if (mMap == null) {
+            return;
+        }
+
+        mMap.clear();
+
+        int markerCount = 0;
+
+        for (int i = 0; i < reports.length(); i++) {
+
+            try {
+
+                JSONObject report = reports.getJSONObject(i);
+
+                String username = report.getString("username");
+                String category = report.getString("category");
+                String description = report.getString("description");
+                String createdAt = report.getString("created_at");
+
+                double latitude = report.getDouble("latitude");
+                double longitude = report.getDouble("longitude");
+
+                if (Double.isNaN(latitude)
+                        || Double.isNaN(longitude)
+                        || latitude < -90 || latitude > 90
+                        || longitude < -180 || longitude > 180) {
+                    continue;
+                }
+
+                LatLng position = new LatLng(latitude, longitude);
+
+                float markerColor = getMarkerColor(category);
+
+                mMap.addMarker(new MarkerOptions()
+                        .position(position)
+                        .title(category)
+                        .snippet(description
+                                + "\nReported by: " + username
+                                + "\nDate: " + createdAt)
+                        .icon(BitmapDescriptorFactory
+                                .defaultMarker(markerColor)));
+
+                markerCount++;
+
+            } catch (Exception e) {
+
+                android.util.Log.e(
+                        "PawspinAPI",
+                        "Invalid report data", e);
+            }
+        }
+
+        Toast.makeText(
+                this,
+                markerCount + " animal reports loaded",
+                Toast.LENGTH_SHORT).show();
+    }
+
+    // Assign marker color based on category
+    private float getMarkerColor(String category) {
+
+        switch (category) {
+
+            case "Needs Help":
+                return BitmapDescriptorFactory.HUE_RED;
+
+            case "Feeding Spot":
+                return BitmapDescriptorFactory.HUE_ORANGE;
+
+            case "Up for Adoption":
+                return BitmapDescriptorFactory.HUE_GREEN;
+
+            default:
+                return BitmapDescriptorFactory.HUE_AZURE;
+        }
     }
 
     @Override
