@@ -1,8 +1,11 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.Pawspin" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <style name="Base.Theme.Pawspin" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/paw_yellow</item>
+        <item name="colorOnPrimary">@color/paw_brown_dark</item>
+        <item name="colorSecondary">@color/paw_brown</item>
+        <item name="colorOnSecondary">@color/paw_white</item>
+        <item name="android:colorBackground">@color/paw_white</item>
     </style>
 
     <style name="Theme.Pawspin" parent="Base.Theme.Pawspin" />
