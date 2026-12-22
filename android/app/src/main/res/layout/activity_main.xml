@@ -14,4 +14,13 @@
         android:background="@color/paw_yellow"
         app:title="@string/app_name"
         app:titleTextColor="@color/paw_brown_dark" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnReport"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:backgroundTint="@color/paw_brown"
+        android:text="Report an Animal"
+        android:textColor="@color/paw_white" />
 </LinearLayout>
