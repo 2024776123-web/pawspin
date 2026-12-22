@@ -2,7 +2,7 @@
 // Templat tetapan. Salin fail ini dan namakan semula sebagai config.php
 $host = 'localhost';
 $user = 'root';
-$pass = 'ISI_PASSWORD_DATABASE';
+$pass = '';
 $db   = 'pawspin';
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
