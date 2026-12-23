@@ -15,7 +15,8 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/paw_yellow"
         app:title="@string/app_name"
-        app:titleTextColor="@color/paw_brown_dark" />
+        app:titleTextColor="@color/paw_brown_dark"
+        app:menu="@menu/main_menu"/>
 
     <!-- Report and Refresh Buttons -->
     <LinearLayout
@@ -34,7 +35,7 @@
             android:layout_marginEnd="8dp"
             android:minHeight="48dp"
             android:backgroundTint="@color/paw_brown"
-            android:text="Report an Animal"
+            android:text="@string/btn_report"
             android:textColor="@color/paw_white" />
 
         <!-- Refresh Button - Dina -->
@@ -44,7 +45,7 @@
             android:layout_height="wrap_content"
             android:minHeight="48dp"
             android:backgroundTint="@color/paw_brown"
-            android:text="Refresh"
+            android:text="@string/btn_refresh"
             android:textColor="@color/paw_white" />
 
     </LinearLayout>
@@ -73,7 +74,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="All"
+                android:text="@string/filter_all"
                 android:checkable="true"
                 android:checked="true"
                 app:ensureMinTouchTargetSize="true" />
@@ -83,7 +84,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Needs Help"
+                android:text="@string/category_needs_help"
                 android:textColor="#D32F2F"
                 android:checkable="true"
                 app:ensureMinTouchTargetSize="true" />
@@ -93,7 +94,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Feeding Spot"
+                android:text="@string/category_feeding_spot"
                 android:textColor="#E65100"
                 android:checkable="true"
                 app:ensureMinTouchTargetSize="true" />
@@ -103,7 +104,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Up for Adoption"
+                android:text="@string/category_adoption"
                 android:textColor="#2E7D32"
                 android:checkable="true"
                 app:ensureMinTouchTargetSize="true" />
@@ -129,7 +130,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="● Needs Help"
+            android:text="@string/legend_needs_help"
             android:textColor="#D32F2F"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -139,7 +140,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="● Feeding Spot"
+            android:text="@string/legend_feeding_spot"
             android:textColor="#E65100"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -149,7 +150,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="● Up for Adoption"
+            android:text="@string/legend_adoption"
             android:textColor="#2E7D32"
             android:textSize="12sp"
             android:textStyle="bold" />

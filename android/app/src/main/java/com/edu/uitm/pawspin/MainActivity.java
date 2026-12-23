@@ -33,6 +33,7 @@ import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.appbar.MaterialToolbar;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -131,6 +132,15 @@ public class MainActivity extends AppCompatActivity
                     ReportFormActivity.class);
 
             reportFormLauncher.launch(intent);
+
+        });
+        MaterialToolbar aboutToolbar = findViewById(R.id.toolbar);
+        aboutToolbar.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.action_about) {
+                startActivity(new Intent(this, AboutActivity.class));
+                return true;
+            }
+            return false;
         });
 
         // Manual refresh button - Dina

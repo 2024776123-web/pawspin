@@ -14,4 +14,14 @@
     <string name="member_bat_details">Student ID: 2024202604\nProgramme: CDCS240\nhttps://github.com/Batrishya</string>
 
     <string name="about_copyright">© 2026 PawsPin Team. All rights reserved.</string>
+
+    <string name="btn_report">Report an Animal</string>
+    <string name="btn_refresh">Refresh</string>
+    <string name="filter_all">All</string>
+    <string name="category_needs_help">Needs Help</string>
+    <string name="category_feeding_spot">Feeding Spot</string>
+    <string name="category_adoption">Up for Adoption</string>
+    <string name="legend_needs_help">● Needs Help</string>
+    <string name="legend_feeding_spot">● Feeding Spot</string>
+    <string name="legend_adoption">● Up for Adoption</string>
 </resources>
