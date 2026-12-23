@@ -1,18 +1,21 @@
+
 package com.edu.uitm.pawspin;
 
 import android.Manifest;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import android.content.Intent;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
@@ -24,6 +27,7 @@ import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.material.snackbar.Snackbar;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -40,7 +44,28 @@ public class MainActivity extends AppCompatActivity
     private GoogleMap mMap;
     private FusedLocationProviderClient fusedLocationClient;
 
+    // Refresh management - Dina
+    private boolean isLoadingReports = false;
+    private boolean pendingRefresh = false;
+    private Snackbar errorSnackbar;
+
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 100;
+
+    // Auto refresh after returning from report form - Dina
+    private final ActivityResultLauncher<Intent> reportFormLauncher =
+            registerForActivityResult(
+                    new ActivityResultContracts.StartActivityForResult(),
+                    result -> {
+
+                        if (mMap != null) {
+
+                            if (isLoadingReports) {
+                                pendingRefresh = true;
+                            } else {
+                                loadReports();
+                            }
+                        }
+                    });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,8 +74,31 @@ public class MainActivity extends AppCompatActivity
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        findViewById(R.id.btnReport).setOnClickListener(v ->
-        startActivity(new Intent(this, ReportFormActivity.class)));
+        // Open report form - Bat
+        findViewById(R.id.btnReport).setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    ReportFormActivity.class);
+
+            reportFormLauncher.launch(intent);
+        });
+
+        // Manual refresh button - Dina
+        findViewById(R.id.btnRefresh).setOnClickListener(v -> {
+
+            if (mMap != null) {
+
+                loadReports();
+
+            } else {
+
+                Toast.makeText(
+                        this,
+                        "Map is not ready yet",
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
 
         ViewCompat.setOnApplyWindowInsetsListener(
                 findViewById(R.id.main), (v, insets) -> {
@@ -85,22 +133,27 @@ public class MainActivity extends AppCompatActivity
     public void onMapReady(@NonNull GoogleMap googleMap) {
 
         mMap = googleMap;
-        mMap.setInfoWindowAdapter(new ReportInfoWindowAdapter(this));
+
+        // Custom marker info window
+        mMap.setInfoWindowAdapter(
+                new ReportInfoWindowAdapter(this));
 
         // Enable map controls
         mMap.getUiSettings().setZoomControlsEnabled(true);
         mMap.getUiSettings().setCompassEnabled(true);
 
         // Default location: UiTM Machang
-        LatLng uitmMachang = new LatLng(5.7569967, 102.2734983);
+        LatLng uitmMachang =
+                new LatLng(5.7569967, 102.2734983);
 
         mMap.moveCamera(
-                CameraUpdateFactory.newLatLngZoom(uitmMachang, 15f));
+                CameraUpdateFactory.newLatLngZoom(
+                        uitmMachang, 15f));
 
         // Check location permission
         enableUserLocation();
 
-        // Load animal reports from server
+        // Load animal reports automatically
         loadReports();
     }
 
@@ -177,9 +230,25 @@ public class MainActivity extends AppCompatActivity
     // Download reports from PHP API
     private void loadReports() {
 
+        // Prevent multiple simultaneous requests
+        if (mMap == null || isLoadingReports) {
+            return;
+        }
+
+        isLoadingReports = true;
+
+        findViewById(R.id.btnRefresh).setEnabled(false);
+
+        // Remove previous error message
+        if (errorSnackbar != null) {
+            errorSnackbar.dismiss();
+            errorSnackbar = null;
+        }
+
         new Thread(() -> {
 
             HttpURLConnection connection = null;
+            JSONArray downloadedReports = null;
 
             try {
 
@@ -191,12 +260,16 @@ public class MainActivity extends AppCompatActivity
                 connection.setRequestMethod("GET");
                 connection.setConnectTimeout(15000);
                 connection.setReadTimeout(15000);
+                connection.setUseCaches(false);
+
                 connection.setRequestProperty(
                         "Accept", "application/json");
 
-                int responseCode = connection.getResponseCode();
+                int responseCode =
+                        connection.getResponseCode();
 
                 if (responseCode != HttpURLConnection.HTTP_OK) {
+
                     throw new Exception(
                             "Server response: " + responseCode);
                 }
@@ -215,32 +288,14 @@ public class MainActivity extends AppCompatActivity
                     }
                 }
 
-                JSONArray reports =
+                downloadedReports =
                         new JSONArray(response.toString());
-
-                runOnUiThread(() -> {
-
-                    if (!isFinishing() && !isDestroyed()) {
-                        displayMarkers(reports);
-                    }
-                });
 
             } catch (Exception e) {
 
                 android.util.Log.e(
                         "PawspinAPI",
                         "Unable to load reports", e);
-
-                runOnUiThread(() -> {
-
-                    if (!isFinishing() && !isDestroyed()) {
-
-                        Toast.makeText(
-                                MainActivity.this,
-                                "Unable to load animal reports",
-                                Toast.LENGTH_LONG).show();
-                    }
-                });
 
             } finally {
 
@@ -249,7 +304,54 @@ public class MainActivity extends AppCompatActivity
                 }
             }
 
+            final JSONArray reports = downloadedReports;
+
+            runOnUiThread(() -> {
+
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+
+                // Enable refresh button after request
+                isLoadingReports = false;
+
+                findViewById(R.id.btnRefresh).setEnabled(true);
+
+                if (reports != null) {
+
+                    // Update markers only after successful download
+                    displayMarkers(reports);
+
+                } else {
+
+                    // Keep existing markers when connection fails
+                    showLoadError();
+                }
+
+                // Handle return from report form during loading
+                if (pendingRefresh) {
+
+                    pendingRefresh = false;
+                    loadReports();
+                }
+            });
+
         }).start();
+    }
+
+    // Error message and Retry button - Dina
+    private void showLoadError() {
+
+        errorSnackbar = Snackbar.make(
+                findViewById(R.id.main),
+                "Unable to load animal reports",
+                Snackbar.LENGTH_INDEFINITE);
+
+        errorSnackbar.setAction(
+                "Retry",
+                v -> loadReports());
+
+        errorSnackbar.show();
     }
 
     // Display animal report markers
@@ -259,6 +361,7 @@ public class MainActivity extends AppCompatActivity
             return;
         }
 
+        // Remove old markers to prevent duplicates
         mMap.clear();
 
         int markerCount = 0;
@@ -267,26 +370,41 @@ public class MainActivity extends AppCompatActivity
 
             try {
 
-                JSONObject report = reports.getJSONObject(i);
+                JSONObject report =
+                        reports.getJSONObject(i);
 
-                String username = report.getString("username");
-                String category = report.getString("category");
-                String description = report.getString("description");
-                String createdAt = report.getString("created_at");
+                String username =
+                        report.getString("username");
 
-                double latitude = report.getDouble("latitude");
-                double longitude = report.getDouble("longitude");
+                String category =
+                        report.getString("category");
 
+                String description =
+                        report.getString("description");
+
+                String createdAt =
+                        report.getString("created_at");
+
+                double latitude =
+                        report.getDouble("latitude");
+
+                double longitude =
+                        report.getDouble("longitude");
+
+                // Validate GPS coordinates
                 if (Double.isNaN(latitude)
                         || Double.isNaN(longitude)
                         || latitude < -90 || latitude > 90
                         || longitude < -180 || longitude > 180) {
+
                     continue;
                 }
 
-                LatLng position = new LatLng(latitude, longitude);
+                LatLng position =
+                        new LatLng(latitude, longitude);
 
-                float markerColor = getMarkerColor(category);
+                float markerColor =
+                        getMarkerColor(category);
 
                 mMap.addMarker(new MarkerOptions()
                         .position(position)
@@ -348,6 +466,7 @@ public class MainActivity extends AppCompatActivity
             for (int result : grantResults) {
 
                 if (result == PackageManager.PERMISSION_GRANTED) {
+
                     permissionGranted = true;
                     break;
                 }
