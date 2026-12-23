@@ -46,6 +46,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
+import android.graphics.Color;
+import androidx.activity.SystemBarStyle;
+
 public class MainActivity extends AppCompatActivity
         implements OnMapReadyCallback {
 
@@ -87,7 +90,7 @@ public class MainActivity extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        EdgeToEdge.enable(this);
+        EdgeToEdge.enable(this, SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT));
         setContentView(R.layout.activity_main);
 
         // Category filter - Dina

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Rounded title font for every toolbar -->
+    <style name="TextAppearance.PawsPin.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/fredoka_semibold</item>
+        <item name="android:fontFamily">@font/fredoka_semibold</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+
+    <!-- Crops member photos into a circle -->
+    <style name="ShapeAppearance.PawsPin.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+</resources>
