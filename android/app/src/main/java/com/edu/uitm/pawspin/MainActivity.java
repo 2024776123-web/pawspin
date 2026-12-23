@@ -1,9 +1,11 @@
-
 package com.edu.uitm.pawspin;
 
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -13,6 +15,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -25,8 +28,10 @@ import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.BitmapDescriptor;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.snackbar.Snackbar;
 
 import org.json.JSONArray;
@@ -37,6 +42,8 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
 
 public class MainActivity extends AppCompatActivity
         implements OnMapReadyCallback {
@@ -48,6 +55,14 @@ public class MainActivity extends AppCompatActivity
     private boolean isLoadingReports = false;
     private boolean pendingRefresh = false;
     private Snackbar errorSnackbar;
+
+    // Category filter - Dina
+    private JSONArray cachedReports = new JSONArray();
+    private String selectedCategory = "All";
+
+    // Cache custom paw marker icons
+    private final Map<String, BitmapDescriptor> markerIcons =
+            new HashMap<>();
 
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 100;
 
@@ -73,6 +88,40 @@ public class MainActivity extends AppCompatActivity
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+        // Category filter - Dina
+        ChipGroup categoryFilter =
+                findViewById(R.id.categoryFilter);
+
+        categoryFilter.setOnCheckedStateChangeListener(
+                (group, checkedIds) -> {
+
+                    if (checkedIds.isEmpty()) {
+                        return;
+                    }
+
+                    int checkedId = checkedIds.get(0);
+
+                    if (checkedId == R.id.chipNeedsHelp) {
+
+                        selectedCategory = "Needs Help";
+
+                    } else if (checkedId == R.id.chipFeedingSpot) {
+
+                        selectedCategory = "Feeding Spot";
+
+                    } else if (checkedId == R.id.chipAdoption) {
+
+                        selectedCategory = "Up for Adoption";
+
+                    } else {
+
+                        selectedCategory = "All";
+                    }
+
+                    // Filter existing reports without another API request
+                    displayMarkers(cachedReports);
+                });
 
         // Open report form - Bat
         findViewById(R.id.btnReport).setOnClickListener(v -> {
@@ -319,8 +368,11 @@ public class MainActivity extends AppCompatActivity
 
                 if (reports != null) {
 
-                    // Update markers only after successful download
-                    displayMarkers(reports);
+                    // Cache reports for category filtering
+                    cachedReports = reports;
+
+                    // Display reports using selected category
+                    displayMarkers(cachedReports);
 
                 } else {
 
@@ -354,7 +406,7 @@ public class MainActivity extends AppCompatActivity
         errorSnackbar.show();
     }
 
-    // Display animal report markers
+    // Display animal report markers - Dina
     private void displayMarkers(JSONArray reports) {
 
         if (mMap == null) {
@@ -378,6 +430,13 @@ public class MainActivity extends AppCompatActivity
 
                 String category =
                         report.getString("category");
+
+                // Filter markers by selected category
+                if (!selectedCategory.equals("All")
+                        && !selectedCategory.equals(category)) {
+
+                    continue;
+                }
 
                 String description =
                         report.getString("description");
@@ -403,17 +462,15 @@ public class MainActivity extends AppCompatActivity
                 LatLng position =
                         new LatLng(latitude, longitude);
 
-                float markerColor =
-                        getMarkerColor(category);
-
+                // Display custom paw marker
                 mMap.addMarker(new MarkerOptions()
                         .position(position)
                         .title(category)
                         .snippet(description
                                 + "\nReported by: " + username
                                 + "\nDate: " + createdAt)
-                        .icon(BitmapDescriptorFactory
-                                .defaultMarker(markerColor)));
+                        .icon(getPawMarkerIcon(category))
+                        .anchor(0.5f, 1f));
 
                 markerCount++;
 
@@ -427,27 +484,77 @@ public class MainActivity extends AppCompatActivity
 
         Toast.makeText(
                 this,
-                markerCount + " animal reports loaded",
+                markerCount + " animal reports displayed",
                 Toast.LENGTH_SHORT).show();
     }
 
-    // Assign marker color based on category
-    private float getMarkerColor(String category) {
+    // Create custom paw marker icon by category - Dina
+    private BitmapDescriptor getPawMarkerIcon(String category) {
 
+        // Reuse existing icon to reduce memory usage
+        BitmapDescriptor cachedIcon = markerIcons.get(category);
+
+        if (cachedIcon != null) {
+            return cachedIcon;
+        }
+
+        int drawableId;
+
+        // Select drawable based on report category
         switch (category) {
 
-            case "Needs Help":
-                return BitmapDescriptorFactory.HUE_RED;
-
             case "Feeding Spot":
-                return BitmapDescriptorFactory.HUE_ORANGE;
+                drawableId = R.drawable.ic_paw_marker_orange;
+                break;
 
             case "Up for Adoption":
-                return BitmapDescriptorFactory.HUE_GREEN;
+                drawableId = R.drawable.ic_paw_marker_green;
+                break;
+
+            case "Needs Help":
+                drawableId = R.drawable.ic_paw_marker;
+                break;
 
             default:
-                return BitmapDescriptorFactory.HUE_AZURE;
+                return BitmapDescriptorFactory.defaultMarker(
+                        BitmapDescriptorFactory.HUE_BLUE);
         }
+
+        Drawable drawable = ContextCompat.getDrawable(
+                this, drawableId);
+
+        if (drawable == null) {
+            return BitmapDescriptorFactory.defaultMarker();
+        }
+
+        // Preserve original marker dimensions
+        int width = drawable.getIntrinsicWidth();
+        int height = drawable.getIntrinsicHeight();
+
+        // Convert vector drawable to bitmap
+        Bitmap bitmap = Bitmap.createBitmap(
+                width,
+                height,
+                Bitmap.Config.ARGB_8888);
+
+        Canvas canvas = new Canvas(bitmap);
+
+        drawable.setBounds(
+                0,
+                0,
+                width,
+                height);
+
+        // Preserve original colors and white paw icon
+        drawable.draw(canvas);
+
+        BitmapDescriptor icon =
+                BitmapDescriptorFactory.fromBitmap(bitmap);
+
+        // Save icon for reuse
+        markerIcons.put(category, icon);
+
+        return icon;
     }
 
     @Override
