@@ -15,7 +15,9 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/paw_yellow"
         app:title="Report an Animal"
-        app:titleTextColor="@color/paw_brown_dark" />
+        app:titleTextColor="@color/paw_brown_dark"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:navigationIconTint="@color/paw_brown_dark"/>
 
     <ScrollView
         android:layout_width="match_parent"
