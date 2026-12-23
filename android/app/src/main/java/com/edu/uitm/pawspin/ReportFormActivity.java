@@ -24,6 +24,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.location.Priority;
+import com.google.android.material.appbar.MaterialToolbar;
 
 import org.json.JSONObject;
 
@@ -86,6 +87,8 @@ public class ReportFormActivity extends AppCompatActivity {
         tvLocation = findViewById(R.id.tvLocation);
 
         btnSubmit = findViewById(R.id.btnSubmit);
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setNavigationOnClickListener(v -> finish());
         fusedClient = LocationServices.getFusedLocationProviderClient(this);
         deviceInfo = Build.MANUFACTURER + " " + Build.MODEL
                 + " (Android " + Build.VERSION.RELEASE + ")";
