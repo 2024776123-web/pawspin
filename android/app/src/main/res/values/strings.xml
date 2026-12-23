@@ -1,3 +1,17 @@
 <resources>
-    <string name="app_name">pawspin</string>
+    <string name="app_name">PawsPin</string>
+    <string name="about_title">About</string>
+    <string name="about_tagline">Report stray animals and help them get the care they need.</string>
+    <string name="about_team_heading">Our Team</string>
+
+    <string name="member_afiq_name">MUHAMAD AFIQ DANIAL BIN ABDUL WALIYY</string>
+    <string name="member_afiq_details">Student ID: 2024776123\nProgramme: CDCS240\nhttps://github.com/2024776123-web</string>
+
+    <string name="member_dina_name">WARDINA SAFIAH BINTI FAIZAL</string>
+    <string name="member_dina_details">Student ID: 2024764917\nProgramme: CDCS240\nhttps://github.com/2024764917-hash</string>
+
+    <string name="member_bat_name">BATRISHYA BINTI MUDZAUDIN</string>
+    <string name="member_bat_details">Student ID: 2024202604\nProgramme: CDCS240\nhttps://github.com/Batrishya</string>
+
+    <string name="about_copyright">© 2026 PawsPin Team. All rights reserved.</string>
 </resources>
