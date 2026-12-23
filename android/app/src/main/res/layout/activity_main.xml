@@ -17,15 +17,39 @@
         app:title="@string/app_name"
         app:titleTextColor="@color/paw_brown_dark" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnReport"
-        android:layout_width="wrap_content"
+
+    <!-- Report and Refresh Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:backgroundTint="@color/paw_brown"
-        android:text="Report an Animal"
-        android:textColor="@color/paw_white" />
-        
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="16dp">
+
+        <!-- Report Button - Bat -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnReport"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:backgroundTint="@color/paw_brown"
+            android:text="Report an Animal"
+            android:textColor="@color/paw_white" />
+
+        <!-- Refresh Button - Dina -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRefresh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:backgroundTint="@color/paw_brown"
+            android:text="Refresh"
+            android:textColor="@color/paw_white" />
+
+    </LinearLayout>
+
+
     <!-- Marker Legend - Dina -->
     <LinearLayout
         android:id="@+id/markerLegend"
