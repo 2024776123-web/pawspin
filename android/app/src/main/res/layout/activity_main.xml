@@ -17,7 +17,6 @@
         app:title="@string/app_name"
         app:titleTextColor="@color/paw_brown_dark" />
 
-
     <!-- Report and Refresh Buttons -->
     <LinearLayout
         android:layout_width="match_parent"
@@ -33,6 +32,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginEnd="8dp"
+            android:minHeight="48dp"
             android:backgroundTint="@color/paw_brown"
             android:text="Report an Animal"
             android:textColor="@color/paw_white" />
@@ -49,6 +49,68 @@
 
     </LinearLayout>
 
+    <!-- Category Filter - Dina -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:fillViewport="true"
+        android:paddingHorizontal="12dp">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/categoryFilter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            app:singleSelection="true"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:chipSpacingHorizontal="8dp"
+            app:checkedChip="@id/chipAll">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipAll"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="All"
+                android:checkable="true"
+                android:checked="true"
+                app:ensureMinTouchTargetSize="true" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipNeedsHelp"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Needs Help"
+                android:textColor="#D32F2F"
+                android:checkable="true"
+                app:ensureMinTouchTargetSize="true" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFeedingSpot"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Feeding Spot"
+                android:textColor="#E65100"
+                android:checkable="true"
+                app:ensureMinTouchTargetSize="true" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipAdoption"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Up for Adoption"
+                android:textColor="#2E7D32"
+                android:checkable="true"
+                app:ensureMinTouchTargetSize="true" />
+
+        </com.google.android.material.chip.ChipGroup>
+
+    </HorizontalScrollView>
 
     <!-- Marker Legend - Dina -->
     <LinearLayout
@@ -62,7 +124,6 @@
         android:paddingVertical="12dp"
         android:elevation="2dp">
 
-        <!-- Needs Help -->
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -73,7 +134,6 @@
             android:textSize="12sp"
             android:textStyle="bold" />
 
-        <!-- Feeding Spot -->
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -84,7 +144,6 @@
             android:textSize="12sp"
             android:textStyle="bold" />
 
-        <!-- Up for Adoption -->
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
