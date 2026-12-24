@@ -116,14 +116,28 @@
                 android:textColorLink="@color/paw_brown_dark"
                 android:textSize="14sp" />
 
+            <!-- Website link -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
+                android:layout_marginTop="280dp"
+                android:autoLink="web"
+                android:gravity="center"
+                android:minHeight="48dp"
+                android:text="@string/about_website"
+                android:textColor="@color/paw_brown"
+                android:textColorLink="@color/paw_brown_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
                 android:gravity="center"
                 android:text="@string/about_copyright"
                 android:textColor="@color/paw_brown"
                 android:textSize="12sp" />
+
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
