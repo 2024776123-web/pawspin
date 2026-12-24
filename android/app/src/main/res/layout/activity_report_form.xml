@@ -14,6 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/paw_yellow"
+        app:titleTextAppearance="@style/TextAppearance.PawsPin.Title"
         app:title="Report an Animal"
         app:titleTextColor="@color/paw_brown_dark"
         app:navigationIcon="?attr/homeAsUpIndicator"

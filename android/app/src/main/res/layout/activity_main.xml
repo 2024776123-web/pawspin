@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
+    xmlns:tools="http://schemas.android.com/tools"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/paw_white">
+    android:background="#FFFFFF">
 
     <!-- Toolbar - Bat -->
     <com.google.android.material.appbar.MaterialToolbar
@@ -14,6 +15,9 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/paw_yellow"
+        app:logo="@drawable/ic_pawspin_logo"
+        app:titleMarginStart="8dp"
+        app:titleTextAppearance="@style/TextAppearance.PawsPin.Title"
         app:title="@string/app_name"
         app:titleTextColor="@color/paw_brown_dark"
         app:menu="@menu/main_menu"/>
@@ -44,7 +48,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="48dp"
-            android:backgroundTint="@color/paw_brown"
+            android:backgroundTint="#B45309"
+            app:icon="@drawable/ic_refresh"
+            app:iconGravity="textStart"
+            app:iconPadding="6dp"
+            app:iconTint="@color/paw_white"
             android:text="@string/btn_refresh"
             android:textColor="@color/paw_white" />
 
@@ -81,31 +89,37 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipNeedsHelp"
+                app:chipBackgroundColor="@color/chip_bg_help"
+                android:textColor="@color/chip_text_help"
+                app:checkedIconTint="@color/paw_white"
                 style="@style/Widget.MaterialComponents.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/category_needs_help"
-                android:textColor="#D32F2F"
                 android:checkable="true"
                 app:ensureMinTouchTargetSize="true" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFeedingSpot"
+                app:chipBackgroundColor="@color/chip_bg_feed"
+                android:textColor="@color/chip_text_feed"
+                app:checkedIconTint="@color/paw_white"
                 style="@style/Widget.MaterialComponents.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/category_feeding_spot"
-                android:textColor="#E65100"
                 android:checkable="true"
                 app:ensureMinTouchTargetSize="true" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipAdoption"
+                app:chipBackgroundColor="@color/chip_bg_adopt"
+                android:textColor="@color/chip_text_adopt"
+                app:checkedIconTint="@color/paw_white"
                 style="@style/Widget.MaterialComponents.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/category_adoption"
-                android:textColor="#2E7D32"
                 android:checkable="true"
                 app:ensureMinTouchTargetSize="true" />
 
@@ -141,7 +155,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="@string/legend_feeding_spot"
-            android:textColor="#E65100"
+            android:textColor="#B45309"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -159,6 +173,7 @@
 
     <!-- Google Map - Dina -->
     <androidx.fragment.app.FragmentContainerView
+        tools:layout="@layout/info_window"
         android:id="@+id/map"
         android:name="com.google.android.gms.maps.SupportMapFragment"
         android:layout_width="match_parent"
