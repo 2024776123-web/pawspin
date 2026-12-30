@@ -25,4 +25,16 @@
     <string name="legend_needs_help">● Needs Help</string>
     <string name="legend_feeding_spot">● Feeding Spot</string>
     <string name="legend_adoption">● Up for Adoption</string>
+    <string name="report_form_title">Report an Animal</string>
+    <string name="hint_name">Your name</string>
+    <string name="label_category">Category</string>
+    <string name="hint_description">Description</string>
+    <string name="location_not_set">Location: not set yet</string>
+    <string name="btn_submit">Submit report</string>
+
+    <string name="error_load_title">Reports did not load</string>
+    <string name="error_load_message">We could not reach the PawsPin server. Check your internet connection, then tap Retry.</string>
+    <string name="btn_retry">Retry</string>
+    <string name="btn_close">Close</string>
+
 </resources>
