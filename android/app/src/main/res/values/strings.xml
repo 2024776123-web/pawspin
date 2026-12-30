@@ -36,5 +36,4 @@
     <string name="error_load_message">We could not reach the PawsPin server. Check your internet connection, then tap Retry.</string>
     <string name="btn_retry">Retry</string>
     <string name="btn_close">Close</string>
-
 </resources>

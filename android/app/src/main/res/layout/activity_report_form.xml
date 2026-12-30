@@ -15,7 +15,7 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/paw_yellow"
         app:titleTextAppearance="@style/TextAppearance.PawsPin.Title"
-        app:title="Report an Animal"
+        app:title="@string/report_form_title"
         app:titleTextColor="@color/paw_brown_dark"
         app:navigationIcon="?attr/homeAsUpIndicator"
         app:navigationIconTint="@color/paw_brown_dark"/>
@@ -33,7 +33,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Your name"
+                android:hint="@string/hint_name"
                 app:boxStrokeColor="@color/paw_brown"
                 app:hintTextColor="@color/paw_brown">
 
@@ -49,7 +49,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Category"
+                android:text="@string/label_category"
                 android:textColor="@color/paw_brown_dark"
                 android:textStyle="bold" />
 
@@ -61,22 +61,25 @@
                 <RadioButton
                     android:id="@+id/rbNeedsHelp"
                     android:layout_width="wrap_content"
+                    android:minHeight="48dp"
                     android:layout_height="wrap_content"
-                    android:text="Needs Help"
+                    android:text="@string/category_needs_help"
                     app:buttonTint="@color/paw_brown" />
 
                 <RadioButton
                     android:id="@+id/rbFeedingSpot"
                     android:layout_width="wrap_content"
+                    android:minHeight="48dp"
                     android:layout_height="wrap_content"
-                    android:text="Feeding Spot"
+                    android:text="@string/category_feeding_spot"
                     app:buttonTint="@color/paw_brown" />
 
                 <RadioButton
                     android:id="@+id/rbAdoption"
                     android:layout_width="wrap_content"
+                    android:minHeight="48dp"
                     android:layout_height="wrap_content"
-                    android:text="Up for Adoption"
+                    android:text="@string/category_adoption"
                     app:buttonTint="@color/paw_brown" />
             </RadioGroup>
 
@@ -84,7 +87,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:hint="Description"
+                android:hint="@string/hint_description"
                 app:boxStrokeColor="@color/paw_brown"
                 app:hintTextColor="@color/paw_brown">
 
@@ -102,16 +105,17 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Location: not set yet"
+                android:text="@string/location_not_set"
                 android:textColor="@color/paw_brown_dark" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSubmit"
                 android:layout_width="match_parent"
+                android:minHeight="48dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:backgroundTint="@color/paw_brown"
-                android:text="Submit report"
+                android:text="@string/btn_submit"
                 android:textColor="@color/paw_white" />
         </LinearLayout>
     </ScrollView>
