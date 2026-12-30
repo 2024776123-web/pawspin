@@ -32,4 +32,8 @@
     <string name="location_not_set">Location: not set yet</string>
     <string name="btn_submit">Submit report</string>
 
+    <string name="error_load_title">Reports did not load</string>
+    <string name="error_load_message">We could not reach the PawsPin server. Check your internet connection, then tap Retry.</string>
+    <string name="btn_retry">Retry</string>
+    <string name="btn_close">Close</string>
 </resources>

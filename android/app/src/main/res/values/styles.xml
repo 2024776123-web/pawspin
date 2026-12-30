@@ -14,4 +14,17 @@
         <item name="cornerSize">50%</item>
     </style>
 
+    <!-- Error popup in the centre of the screen -->
+    <style name="Theme.PawsPin.Popup" parent="Theme.Material3.Light.Dialog">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@drawable/bg_popup</item>
+        <item name="android:windowAnimationStyle">@style/Animation.PawsPin.Popup</item>
+    </style>
+
+    <!-- Popup rises into place, then drops away when closed -->
+    <style name="Animation.PawsPin.Popup" parent="">
+        <item name="android:windowEnterAnimation">@anim/popup_rise</item>
+        <item name="android:windowExitAnimation">@anim/popup_drop</item>
+    </style>
+
 </resources>

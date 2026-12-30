@@ -1,12 +1,15 @@
 package com.edu.uitm.pawspin;
 
 import android.Manifest;
+import android.app.Dialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -32,7 +35,6 @@ import com.google.android.gms.maps.model.BitmapDescriptor;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.chip.ChipGroup;
-import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.appbar.MaterialToolbar;
 
 import org.json.JSONArray;
@@ -58,7 +60,7 @@ public class MainActivity extends AppCompatActivity
     // Refresh management - Dina
     private boolean isLoadingReports = false;
     private boolean pendingRefresh = false;
-    private Snackbar errorSnackbar;
+    private Dialog errorDialog;
 
     // Category filter - Dina
     private JSONArray cachedReports = new JSONArray();
@@ -302,10 +304,7 @@ public class MainActivity extends AppCompatActivity
         findViewById(R.id.btnRefresh).setEnabled(false);
 
         // Remove previous error message
-        if (errorSnackbar != null) {
-            errorSnackbar.dismiss();
-            errorSnackbar = null;
-        }
+        dismissErrorDialog();
 
         new Thread(() -> {
 
@@ -404,19 +403,54 @@ public class MainActivity extends AppCompatActivity
         }).start();
     }
 
-    // Error message and Retry button - Dina
+    // Error popup with Retry button - Dina, Afiq
     private void showLoadError() {
 
-        errorSnackbar = Snackbar.make(
-                findViewById(R.id.main),
-                "Unable to load animal reports",
-                Snackbar.LENGTH_INDEFINITE);
+        dismissErrorDialog();
 
-        errorSnackbar.setAction(
-                "Retry",
-                v -> loadReports());
+        errorDialog = new Dialog(this, R.style.Theme_PawsPin_Popup);
+        errorDialog.setTitle(R.string.error_load_title);
+        errorDialog.setContentView(R.layout.dialog_load_error);
 
-        errorSnackbar.show();
+        errorDialog.findViewById(R.id.btnRetry)
+                .setOnClickListener(v -> loadReports());
+
+        errorDialog.findViewById(R.id.btnCloseError)
+                .setOnClickListener(v -> dismissErrorDialog());
+
+        errorDialog.show();
+
+        // Keep the popup narrower than the screen, also on tablets
+        Window window = errorDialog.getWindow();
+
+        if (window != null) {
+
+            float density = getResources().getDisplayMetrics().density;
+            int screenWidth = getResources().getDisplayMetrics().widthPixels;
+
+            int popupWidth = Math.min(
+                    screenWidth - Math.round(48 * density),
+                    Math.round(340 * density));
+
+            window.setLayout(
+                    popupWidth,
+                    WindowManager.LayoutParams.WRAP_CONTENT);
+        }
+    }
+
+    private void dismissErrorDialog() {
+
+        if (errorDialog != null) {
+            errorDialog.dismiss();
+            errorDialog = null;
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+
+        dismissErrorDialog();
+        super.onDestroy();
     }
 
     // Display animal report markers - Dina
